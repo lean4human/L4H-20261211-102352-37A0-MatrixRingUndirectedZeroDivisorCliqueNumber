@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-102352-37A0-MatrixRingUndirectedZeroDivisorCliqueNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the size of the largest clique in the undirected compressed zero-divisor graph $\\overline{\\Theta}(M_n(\\mathbb F_q))$ for every $n$ and $q$ in the stated range.\n\nThe Lean target asks for the verification of the following explicit counting formula. Set $N=|R|=q^{n^2}$ and $b=2^N+1$. Define the set of ordered pairs\n$$E=\\{(X,Y)\\in R^2 \\mid X\\ne Y\\ \\text{and}\\ \\bigl(X\\sim Y\\ \\text{or}\\ (XY\\ne 0\\ \\text{and}\\ YX\\ne 0)\\bigr)\\}.$$\nFor $S\\subseteq E$, let $V(S)$ be the set of matrices appearing as either endpoint of a pair in $S$. Form the integer\n$$T=\\sum_{S\\subseteq E}(-1)^{|S|}b^{|V(S)|}(b+1)^{N-|V(S)|}.$$\nProve that $T>0$ and that the largest clique has exactly $\\lfloor\\log_b T\\rfloor$ vertices. This entails exhibiting a clique of that size and proving that every clique has at most that many vertices.",
+          "title": "Largest cliques in undirected compressed zero-divisor graphs of matrix rings",
+          "value": "Determine the exact clique number of the undirected compressed zero-divisor graph of a matrix ring over every finite field."
+        },
+        "zh": {
+          "statement": "对所述范围内的每个 $n$ 和 $q$，求无向压缩零因子图 $\\overline{\\Theta}(M_n(\\mathbb F_q))$ 中最大团的大小。\n\nLean 目标要求验证以下显式计数公式。设 $N=|R|=q^{n^2}$，$b=2^N+1$。定义有序对集合\n$$E=\\{(X,Y)\\in R^2 \\mid X\\ne Y\\ \\text{且}\\ \\bigl(X\\sim Y\\ \\text{或}\\ (XY\\ne 0\\ \\text{且}\\ YX\\ne 0)\\bigr)\\}.$$\n对 $S\\subseteq E$，以 $V(S)$ 表示在 $S$ 中任一有序对的任一端出现的矩阵集合。定义整数\n$$T=\\sum_{S\\subseteq E}(-1)^{|S|}b^{|V(S)|}(b+1)^{N-|V(S)|}.$$\n证明 $T>0$，且最大团恰有 $\\lfloor\\log_b T\\rfloor$ 个顶点。这需要给出一个达到该大小的团，并证明每个团的顶点数都不超过该数值。",
+          "title": "矩阵环的无向压缩零因子图中最大团的大小",
+          "value": "确定任意有限域上矩阵环的无向压缩零因子图的团数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alen Đurić",
+          "Sara Jevđenić",
+          "Nik Stopar"
+        ],
+        "locator": "Section Three, printed page fourteen, Question Three dot Eight. See also Definition Two dot Five on printed page six. 第三节，印刷页码第十四页，问题三点八。图的定义见印刷页码第六页，定义二点五。",
+        "path": "README.md",
+        "prior_credit": "Alen Đurić, Sara Jevđenić, and Nik Stopar posed the question. The explicit counting formula is supplied for this Lean target. 原问题由上述三位作者提出。显式计数公式为本次 Lean 目标所加。",
+        "revision": "30a4f98f2942bf71086cc70109780cbca3ce107d",
+        "sha256": "2a7c85d9ef6ee91119a800537c37f2c4ada181290e2a9819065e4df0f0a1aebd"
+      },
+      "state": "preparing",
+      "target_digest": "77be052131769ae84f953f07eabf83ea2f33eee4423f6f9874aff3562f2534a8"
+    }
+  }
 }
