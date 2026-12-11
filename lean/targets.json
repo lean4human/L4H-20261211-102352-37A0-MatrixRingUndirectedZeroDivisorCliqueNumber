@@ -24,6 +24,30 @@
           "value": "确定任意有限域上矩阵环的无向压缩零因子图的团数。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one and fields of size two are covered. The zero and identity classes are included, self-loops are permitted in the graph, and the clique test concerns distinct classes.",
+        "correspondence": {
+          "conclusion": "The target requires positivity of the signed sum, a finite set of clique representatives having the specified integer-logarithm size, and the corresponding bound on every such set.",
+          "correspondence": "Projection of a representative set to unit-association classes preserves cardinality and adjacency. Each clique in the finite quotient can in turn be lifted by selecting one representative of each class.",
+          "definitions": "Two matrices represent the same class when one is both a right and a left unit multiple of the other. Distinct classes are adjacent if at least one ordered product vanishes.",
+          "hypotheses": "The theorem quantifies over every finite field and every positive natural matrix order, matching the positive orders and prime-power field sizes of the matrix section.",
+          "reviewer": "site-review-ppRC-nbiERmyyLJIgTIJFFDzWveVy_iixH8a6_qChyE",
+          "scope": "This covers the full graph in Question Three dot Eight. The source authors posed the extremal question and the formalization adds the counting expression. The related functorial compression question has its own registration.",
+          "source_statement": "Question Three dot Eight on printed page fourteen of the first arXiv version asks for the largest clique size in the undirected compressed graph of a matrix ring over a finite field."
+        },
+        "dependencies": "Question Three dot Eight uses the undirected graph of Definition Two dot Five. The Lean target imports Mathlib for finite matrices, units, finite sets, integer arithmetic, and natural logarithms.",
+        "domains": "All finite fields are allowed and their sizes range over prime powers greater than one. The matrix type is the full square matrix ring at every positive order.",
+        "evidence": {
+          "audit_sha256": "e91456622748ebc49af26bb343d49b545df2a16cf9272ffd3f7fd3fd4984d90f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "471d8f257877123da2070e30623cbdd9104ffb7073f5c7fc23778d8d6d7fce68"
+        },
+        "nonvacuity": "The order-one matrix ring over the two-element field is admissible. Singleton representative sets satisfy the pairwise condition, and zero and the identity give a two-vertex clique for each admissible input.",
+        "preparer": "site-publication-30a4f98f2942bf71086cc70109780cbca3ce107d",
+        "reviewer": "site-review-ppRC-nbiERmyyLJIgTIJFFDzWveVy_iixH8a6_qChyE",
+        "source_sha256": "2a7c85d9ef6ee91119a800537c37f2c4ada181290e2a9819065e4df0f0a1aebd",
+        "target_digest": "77be052131769ae84f953f07eabf83ea2f33eee4423f6f9874aff3562f2534a8"
+      },
       "source": {
         "authors": [
           "Alen Đurić",
@@ -36,7 +60,7 @@
         "revision": "30a4f98f2942bf71086cc70109780cbca3ce107d",
         "sha256": "2a7c85d9ef6ee91119a800537c37f2c4ada181290e2a9819065e4df0f0a1aebd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "77be052131769ae84f953f07eabf83ea2f33eee4423f6f9874aff3562f2534a8"
     }
   }
