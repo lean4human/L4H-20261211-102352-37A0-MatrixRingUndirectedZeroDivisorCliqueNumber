@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first positive order and the two-element field are included. Order zero is excluded by the explicit positivity premise.",
+      "clause": "domain",
+      "conclusion": "The displayed positive-dimension domain is the domain of the full conjunction giving positivity, attainment and the universal bound.",
+      "definitions": "The matrix type uses the same finite index set for rows and columns and ordinary multiplication from the square matrix ring.",
+      "dependencies": "Mathlib supplies finite field types, finite indices and the square matrix ring structure used in this domain.",
+      "hypotheses": "A field with finitely many elements has prime-power cardinality greater than one, and every prime power greater than one occurs as such a cardinality.",
+      "nonvacuity": "The two-element field at matrix order one supplies an input satisfying both the field and the order requirements.",
+      "quantifiers": "Every finite field and every positive natural matrix order are quantified universally, with the relevant field structures as instance parameters.",
+      "scope_and_credit": "Section Three, printed pages eight and nine, sets the finite-field matrix context for the three authors’ Question Three dot Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix and invertible matrices are handled by the same equations, giving the zero class and the class of the identity.",
+      "clause": "association",
+      "conclusion": "The two equations express precisely the equivalence relation defining which matrices represent the same compressed vertex.",
+      "definitions": "In the right equation the second matrix is multiplied on the right by a unit. In the left equation it is multiplied on the left by another unit.",
+      "dependencies": "The relation is given on printed page three and repeated in Definition Two dot Five on printed page six. Mathlib supplies the ring unit type.",
+      "hypotheses": "Both representatives belong to the full matrix ring. The units belong to that same matrix ring and act by its ordinary multiplication.",
+      "nonvacuity": "For every matrix the identity is a witness on each side when its association with itself is tested.",
+      "quantifiers": "For each pair of matrices the definition requires a pair of existentially quantified units. The two witnesses have no distinctness requirement.",
+      "scope_and_credit": "The two-sided association used here belongs to the original definition by Đurić, Jevđenić, and Stopar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph definition allows loops and the clique test concerns pairs of distinct vertices. Both the zero and identity classes are retained.",
+      "clause": "clique-representatives",
+      "conclusion": "Projecting such a set to the quotient gives an equal-cardinality clique. Conversely, a clique can be lifted with one representative per vertex because its vertex set is finite.",
+      "definitions": "Distinct representatives must lie in distinct two-sided unit classes, and either ordered product being zero gives undirected adjacency.",
+      "dependencies": "Definition Two dot Five establishes that multiplying representatives by appropriate units preserves zero products, making the adjacency test well defined.",
+      "hypotheses": "Both matrices must belong to the representative set. The distinctness guard applies before the nonassociation and adjacency tests.",
+      "nonvacuity": "The two distinct classes represented by zero and the identity are adjacent because their ordered products vanish.",
+      "quantifiers": "The representative predicate tests every pair of members of a finite matrix set whenever the two matrices are different.",
+      "scope_and_credit": "Question Three dot Eight uses the undirected graph. Proposition Three dot Seven imposes directed adjacency for every ordered pair including repeated vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full matrix set contains zero. Even the least admissible order is covered by the same cardinality and base definitions.",
+      "clause": "matrix-count-and-base",
+      "conclusion": "The Lean matrix count is the displayed power of the field cardinality, and the chosen base strictly exceeds the number of all subsets.",
+      "definitions": "The universal finite set contains every matrix. Its cardinality counts independent choices for the square array of entries. The base is one more than two to that cardinality.",
+      "dependencies": "The identity for the count uses the cardinality of a finite function space indexed by the ordered pair of matrix indices.",
+      "hypotheses": "Both matrix index sets are finite and the entry type has a finite enumeration. Consequently the full matrix set is finite.",
+      "nonvacuity": "The matrix set has at least one element for each allowed field and order. The base is always greater than one.",
+      "quantifiers": "For each allowed field and positive order the count and the base are computed from the full finite set of matrices of that shape.",
+      "scope_and_credit": "The cardinality and base implement the counting expression introduced for this Lean target. The paper posed the underlying extremal problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal pairs are excluded, as are pairs of different, nonassociated matrices whose product vanishes in either order.",
+      "clause": "forbidden-ordered-pairs",
+      "conclusion": "Avoiding all forbidden pairs is equivalent to checking nonassociation and at least one vanishing product for every distinct pair in a candidate set.",
+      "definitions": "A forbidden pair consists of different matrices that either represent the same class or have nonzero products in both orders.",
+      "dependencies": "The finite product and filter range over matrices. Their predicates use the unit relation and the exact zero-product adjacency rule.",
+      "hypotheses": "Endpoint inequality is required in conjunction with the entire disjunction. The two product inequalities form the second branch of that disjunction.",
+      "nonvacuity": "Zero and identity are different and nonassociated in a positive-order matrix ring over a field, and their pair is allowed.",
+      "quantifiers": "Every ordered pair of elements of the full matrix set is tested, with a distinctness condition on its endpoints.",
+      "scope_and_credit": "The forbidden-pair predicate is part of the new counting expression for the graph supplied by Definition Two dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty selected pair set has empty support. If both orientations of a pair occur, they are two constraints and the sum still includes every subset of constraints.",
+      "clause": "inclusion-exclusion-total",
+      "conclusion": "The integer expression sums the intended signed weights. A matrix subset contributes its size weight after cancellation precisely when it contains no forbidden pair.",
+      "definitions": "Support is the set of different matrices appearing at either end. The term is the signed base power for the support times the free-selection factor for all remaining matrices.",
+      "dependencies": "The expression uses the powerset of the finite constraint set, an endpoint filter, and integer arithmetic for signs and weighted summation.",
+      "hypotheses": "Support is obtained by filtering the full finite matrix set, so its cardinality cannot exceed the matrix count and the exponent subtraction is exact.",
+      "nonvacuity": "The empty matrix subset avoids every forbidden pair and contributes weight one under the counting interpretation.",
+      "quantifiers": "The sum ranges over every subset of the full forbidden-pair set. Membership in the support requires an endpoint occurrence in some selected pair.",
+      "scope_and_credit": "The signed weight construction is the formalization candidate’s proposed evaluation of the clique number in Question Three dot Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity requirement rules out degenerate zero input to the logarithm. The exact-size obligations include the case of matrix order one.",
+      "clause": "exact-size",
+      "conclusion": "A witness achieves the floor logarithm size and no clique representative set can exceed it. Equal-cardinality projection transfers both obligations to quotient cliques.",
+      "definitions": "The size is the natural integer logarithm to the chosen base of the positive integer sum converted to a natural number.",
+      "dependencies": "For the counting interpretation each size coefficient is bounded by the total number of matrix subsets, which is strictly below the base. The integer logarithm therefore reads the highest occupied size.",
+      "hypotheses": "The signed sum must be strictly positive, so conversion to a natural number preserves it. The counting base is strictly greater than one.",
+      "nonvacuity": "One matrix class gives a singleton clique. Zero and the identity give two distinct adjacent classes at every allowed order.",
+      "quantifiers": "The conclusion has a positivity conjunct, an existential witness at the specified size, and a separate universal bound over representative sets.",
+      "scope_and_credit": "The three authors ask for an exact undirected clique number in Question Three dot Eight. The added expression is a finite counting candidate for that number.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "471d8f257877123da2070e30623cbdd9104ffb7073f5c7fc23778d8d6d7fce68",
+  "repository": "lean4human/L4H-20261211-102352-37A0-MatrixRingUndirectedZeroDivisorCliqueNumber",
+  "reviewer_operation": "site-review-ppRC-nbiERmyyLJIgTIJFFDzWveVy_iixH8a6_qChyE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question Three dot Eight in the first arXiv version asks for the maximum undirected clique size over the stated matrix rings. The finite field and positive order, all unit-association classes, the disjunction of zero products, and the distinct-vertex convention are accounted for. The candidate specifies a concrete counting expression and requires both attainment and a universal upper bound for its computed value, together with positivity needed for the logarithm. The earlier functorial compression question and the paper’s directed-clique proposition have separate scopes.",
+  "source_digest": "2a7c85d9ef6ee91119a800537c37f2c4ada181290e2a9819065e4df0f0a1aebd",
+  "target_id": "proposition"
+}
