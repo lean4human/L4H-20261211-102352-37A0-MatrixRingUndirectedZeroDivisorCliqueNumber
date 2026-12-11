@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer and $q>1$ any prime power. Let $R=M_n(\\mathbb F_q)$, where $\\mathbb F_q$ is the field with $q$ elements. Matrix multiplication is the usual one. For $X,Y\\in R$, write $X\\sim Y$ if there exist two units $U,V\\in R^\\times$ such that $X=YU=VY$.",
+      "id": "domain",
+      "lean_fragment": "    ∀ (F : Type) [Field F] [Fintype F] (n : ℕ), 0 < n →\n      let M := Matrix (Fin n) (Fin n) F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer and $q>1$ any prime power. Let $R=M_n(\\mathbb F_q)$, where $\\mathbb F_q$ is the field with $q$ elements. Matrix multiplication is the usual one. For $X,Y\\in R$, write $X\\sim Y$ if there exist two units $U,V\\in R^\\times$ such that $X=YU=VY$.",
+      "id": "association",
+      "lean_fragment": "      let associated : M → M → Prop := fun X Y =>\n        ∃ U V : Units M, X = Y * (U : M) ∧ X = (V : M) * Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $\\overline{\\Theta}(R)$ are the $\\sim$-classes of all matrices in $R$, including the classes of zero and the identity. There is an undirected edge between $[X]$ and $[Y]$ exactly when $XY=0$ or $YX=0$. The graph can have loops. A clique is a set of vertices in which every two distinct vertices are adjacent.",
+      "id": "clique-representatives",
+      "lean_fragment": "      let representsClique : Finset M → Prop := fun C =>\n        ∀ X ∈ C, ∀ Y ∈ C, X ≠ Y → ¬ associated X Y ∧ (X * Y = 0 ∨ Y * X = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for the verification of the following explicit counting formula. Set $N=|R|=q^{n^2}$ and $b=2^N+1$. Define the set of ordered pairs",
+      "id": "matrix-count-and-base",
+      "lean_fragment": "      let matrices : Finset M := Finset.univ\n      let forbidden : Finset (M × M) := (matrices.product matrices).filter fun e =>\n        e.1 ≠ e.2 ∧ (associated e.1 e.2 ∨ (e.1 * e.2 ≠ 0 ∧ e.2 * e.1 ≠ 0))\n      let matrixCount := matrices.card\n      let base : ℕ := 2 ^ matrixCount + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$E=\\{(X,Y)\\in R^2 \\mid X\\ne Y\\ \\text{and}\\ \\bigl(X\\sim Y\\ \\text{or}\\ (XY\\ne 0\\ \\text{and}\\ YX\\ne 0)\\bigr)\\}.$$",
+      "id": "forbidden-ordered-pairs",
+      "lean_fragment": "      let forbidden : Finset (M × M) := (matrices.product matrices).filter fun e =>\n        e.1 ≠ e.2 ∧ (associated e.1 e.2 ∨ (e.1 * e.2 ≠ 0 ∧ e.2 * e.1 ≠ 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $S\\subseteq E$, let $V(S)$ be the set of matrices appearing as either endpoint of a pair in $S$. Form the integer\n$$T=\\sum_{S\\subseteq E}(-1)^{|S|}b^{|V(S)|}(b+1)^{N-|V(S)|}.$$",
+      "id": "inclusion-exclusion-total",
+      "lean_fragment": "      let total : ℤ := forbidden.powerset.sum fun edges =>\n        let support := matrices.filter fun X => ∃ e ∈ edges, X = e.1 ∨ X = e.2\n        (-1 : ℤ) ^ edges.card * (base : ℤ) ^ support.card *\n          ((base : ℤ) + 1) ^ (matrixCount - support.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $T>0$ and that the largest clique has exactly $\\lfloor\\log_b T\\rfloor$ vertices. This entails exhibiting a clique of that size and proving that every clique has at most that many vertices.",
+      "id": "exact-size",
+      "lean_fragment": "      let size := Nat.log base total.toNat\n      let representsClique : Finset M → Prop := fun C =>\n        ∀ X ∈ C, ∀ Y ∈ C, X ≠ Y → ¬ associated X Y ∧ (X * Y = 0 ∨ Y * X = 0)\n      0 < total ∧\n        (∃ C : Finset M, representsClique C ∧ C.card = size) ∧\n        (∀ C : Finset M, representsClique C → C.card ≤ size)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-30a4f98f2942bf71086cc70109780cbca3ce107d",
+  "reading": {
+    "en": {
+      "contribution": "The formalization candidate supplies an explicit finite inclusion-exclusion expression and asks Lean to verify positivity, attainability of the resulting size, and an upper bound for every clique.",
+      "credit": "Alen Đurić, Sara Jevđenić, and Nik Stopar posed Question Three dot Eight in the first arXiv version. The counting expression was added for this formalization.",
+      "motivation": "Determine how many pairwise adjacent classes the undirected compressed zero-divisor graph can contain, for every positive matrix size over every finite field.",
+      "statement": "Determine the size of the largest clique in the undirected compressed zero-divisor graph $\\overline{\\Theta}(M_n(\\mathbb F_q))$ for every $n$ and $q$ in the stated range.\n\nThe Lean target asks for the verification of the following explicit counting formula. Set $N=|R|=q^{n^2}$ and $b=2^N+1$. Define the set of ordered pairs\n$$E=\\{(X,Y)\\in R^2 \\mid X\\ne Y\\ \\text{and}\\ \\bigl(X\\sim Y\\ \\text{or}\\ (XY\\ne 0\\ \\text{and}\\ YX\\ne 0)\\bigr)\\}.$$\nFor $S\\subseteq E$, let $V(S)$ be the set of matrices appearing as either endpoint of a pair in $S$. Form the integer\n$$T=\\sum_{S\\subseteq E}(-1)^{|S|}b^{|V(S)|}(b+1)^{N-|V(S)|}.$$\nProve that $T>0$ and that the largest clique has exactly $\\lfloor\\log_b T\\rfloor$ vertices. This entails exhibiting a clique of that size and proving that every clique has at most that many vertices.",
+      "title": "Largest cliques in undirected compressed zero-divisor graphs of matrix rings"
+    },
+    "zh": {
+      "contribution": "本形式化提供有限容斥计数表达式，并要求验证总和为正、所得团大小确实可达，而且是每个团的顶点数上界。",
+      "credit": "原问题由 Alen Đurić、Sara Jevđenić 和 Nik Stopar 在 arXiv 第一版中作为问题三点八提出。容斥计数表达式由本次形式化添加。",
+      "motivation": "确定任意有限域上每个正阶矩阵环的无向压缩零因子图中，能有多少个两两相邻的相伴类。",
+      "statement": "对所述范围内的每个 $n$ 和 $q$，求无向压缩零因子图 $\\overline{\\Theta}(M_n(\\mathbb F_q))$ 中最大团的大小。\n\nLean 目标要求验证以下显式计数公式。设 $N=|R|=q^{n^2}$，$b=2^N+1$。定义有序对集合\n$$E=\\{(X,Y)\\in R^2 \\mid X\\ne Y\\ \\text{且}\\ \\bigl(X\\sim Y\\ \\text{或}\\ (XY\\ne 0\\ \\text{且}\\ YX\\ne 0)\\bigr)\\}.$$\n对 $S\\subseteq E$，以 $V(S)$ 表示在 $S$ 中任一有序对的任一端出现的矩阵集合。定义整数\n$$T=\\sum_{S\\subseteq E}(-1)^{|S|}b^{|V(S)|}(b+1)^{N-|V(S)|}.$$\n证明 $T>0$，且最大团恰有 $\\lfloor\\log_b T\\rfloor$ 个顶点。这需要给出一个达到该大小的团，并证明每个团的顶点数都不超过该数值。",
+      "title": "矩阵环的无向压缩零因子图中最大团的大小"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-102352-37A0-MatrixRingUndirectedZeroDivisorCliqueNumber",
+  "review_scope": {
+    "boundary_cases": "Order one and fields of size two are covered. The zero and identity classes are included, self-loops are permitted in the graph, and the clique test concerns distinct classes.",
+    "correspondence": {
+      "conclusion": "The target requires positivity of the signed sum, a finite set of clique representatives having the specified integer-logarithm size, and the corresponding bound on every such set.",
+      "correspondence": "Projection of a representative set to unit-association classes preserves cardinality and adjacency. Each clique in the finite quotient can in turn be lifted by selecting one representative of each class.",
+      "definitions": "Two matrices represent the same class when one is both a right and a left unit multiple of the other. Distinct classes are adjacent if at least one ordered product vanishes.",
+      "hypotheses": "The theorem quantifies over every finite field and every positive natural matrix order, matching the positive orders and prime-power field sizes of the matrix section.",
+      "reviewer": "site-review-ppRC-nbiERmyyLJIgTIJFFDzWveVy_iixH8a6_qChyE",
+      "scope": "This covers the full graph in Question Three dot Eight. The source authors posed the extremal question and the formalization adds the counting expression. The related functorial compression question has its own registration.",
+      "source_statement": "Question Three dot Eight on printed page fourteen of the first arXiv version asks for the largest clique size in the undirected compressed graph of a matrix ring over a finite field."
+    },
+    "dependencies": "Question Three dot Eight uses the undirected graph of Definition Two dot Five. The Lean target imports Mathlib for finite matrices, units, finite sets, integer arithmetic, and natural logarithms.",
+    "domains": "All finite fields are allowed and their sizes range over prime powers greater than one. The matrix type is the full square matrix ring at every positive order.",
+    "nonvacuity": "The order-one matrix ring over the two-element field is admissible. Singleton representative sets satisfy the pairwise condition, and zero and the identity give a two-vertex clique for each admissible input.",
+    "preparer": "site-publication-30a4f98f2942bf71086cc70109780cbca3ce107d",
+    "reviewer": "site-review-ppRC-nbiERmyyLJIgTIJFFDzWveVy_iixH8a6_qChyE",
+    "source_sha256": "2a7c85d9ef6ee91119a800537c37f2c4ada181290e2a9819065e4df0f0a1aebd",
+    "target_digest": "77be052131769ae84f953f07eabf83ea2f33eee4423f6f9874aff3562f2534a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alen Đurić",
+      "Sara Jevđenić",
+      "Nik Stopar"
+    ],
+    "locator": "Section Three, printed page fourteen, Question Three dot Eight. See also Definition Two dot Five on printed page six. 第三节，印刷页码第十四页，问题三点八。图的定义见印刷页码第六页，定义二点五。",
+    "path": "README.md",
+    "prior_credit": "Alen Đurić, Sara Jevđenić, and Nik Stopar posed the question. The explicit counting formula is supplied for this Lean target. 原问题由上述三位作者提出。显式计数公式为本次 Lean 目标所加。",
+    "revision": "30a4f98f2942bf71086cc70109780cbca3ce107d",
+    "sha256": "2a7c85d9ef6ee91119a800537c37f2c4ada181290e2a9819065e4df0f0a1aebd"
+  },
+  "source_digest": "2a7c85d9ef6ee91119a800537c37f2c4ada181290e2a9819065e4df0f0a1aebd",
+  "sources": {
+    "README.md": {
+      "sha256": "2a7c85d9ef6ee91119a800537c37f2c4ada181290e2a9819065e4df0f0a1aebd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (F : Type) [Field F] [Fintype F] (n : ℕ), 0 < n →\n      let M := Matrix (Fin n) (Fin n) F\n      let associated : M → M → Prop := fun X Y =>\n        ∃ U V : Units M, X = Y * (U : M) ∧ X = (V : M) * Y\n      let matrices : Finset M := Finset.univ\n      let forbidden : Finset (M × M) := (matrices.product matrices).filter fun e =>\n        e.1 ≠ e.2 ∧ (associated e.1 e.2 ∨ (e.1 * e.2 ≠ 0 ∧ e.2 * e.1 ≠ 0))\n      let matrixCount := matrices.card\n      let base : ℕ := 2 ^ matrixCount + 1\n      let total : ℤ := forbidden.powerset.sum fun edges =>\n        let support := matrices.filter fun X => ∃ e ∈ edges, X = e.1 ∨ X = e.2\n        (-1 : ℤ) ^ edges.card * (base : ℤ) ^ support.card *\n          ((base : ℤ) + 1) ^ (matrixCount - support.card)\n      let size := Nat.log base total.toNat\n      let representsClique : Finset M → Prop := fun C =>\n        ∀ X ∈ C, ∀ Y ∈ C, X ≠ Y → ¬ associated X Y ∧ (X * Y = 0 ∨ Y * X = 0)\n      0 < total ∧\n        (∃ C : Finset M, representsClique C ∧ C.card = size) ∧\n        (∀ C : Finset M, representsClique C → C.card ≤ size)\n",
+    "state": "preparing",
+    "target_digest": "77be052131769ae84f953f07eabf83ea2f33eee4423f6f9874aff3562f2534a8"
+  },
+  "target_id": "proposition"
+}
